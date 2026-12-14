@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nwaslek.tn – Sahel Metro</title>
+<meta name="claude:search" content="Nwaslek.tn is a prototype public transport discovery site for Tunisia. Browse the 24 governorates, drill into cities, neighborhoods and stations, filter by transport type and plan Sahel Metro routes drawn on a map with an animated train. Only the Sahel Metro has verified data; other services are labeled demo. Dusty blue and white design in English, French and Arabic with dark mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+<style>:root{--navy:#3F5A70;--blue:#4A6A85;--mid:#8EA8C3;--soft:#DCE6EF;--bg:#F3F6FA;--card:#fff;--text:#1F2F3D;--muted:#5b6d7e;--line:#dbe3ec;--ok:#2f7a55;--r:16px;--sh:0 1px 2px rgba(31,47,61,.06),0 10px 28px rgba(31,47,61,.09)}
+[data-theme=dark]{--navy:#1a2733;--blue:#8EA8C3;--bg:#0f1720;--card:#17212c;--text:#e8eff6;--muted:#9fb1c3;--line:#263544;--ok:#6fcf9f;--sh:0 10px 28px rgba(0,0,0,.4)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "IBM Plex Sans Arabic","Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans Arabic",sans-serif;line-height:1.1;margin:0}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:1000;background:var(--navy);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:700 1.3rem "Bricolage Grotesque";margin-inline-end:auto;display:flex;gap:8px;align-items:center}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--blue);display:grid;place-items:center;font-style:normal;font-size:.9rem}
+.links{display:flex;gap:18px}.links a{opacity:.8}.links a:hover{opacity:1}
+.btn-i{background:rgba(255,255,255,.1);border:0;border-radius:10px;height:38px;padding:0 12px;color:#fff;cursor:pointer}
+.btn-i:hover{background:rgba(255,255,255,.18)}
+.burger{display:none}
+@media(max-width:760px){.burger{display:block}.links{display:none;position:absolute;top:64px;inset-inline:0;background:var(--navy);flex-direction:column;padding:16px 20px}.links.open{display:flex}}
+.hero{background:var(--navy);color:#fff;padding:64px 0 120px}
+.hero h1{font-size:clamp(2.2rem,5.5vw,4rem);max-width:15ch;letter-spacing:-.02em}
+.hero p{font-size:1.3rem;opacity:.8;margin:16px 0 0}
+.search{background:var(--card);color:var(--text);border-radius:20px;box-shadow:var(--sh);padding:20px;margin-top:-72px;position:relative;z-index:500;display:grid;grid-template-columns:1fr auto 1fr 190px auto;gap:12px;align-items:end}
+@media(max-width:900px){.search{grid-template-columns:1fr 1fr}.search .swap{grid-column:1/-1;justify-self:center}}
+@media(max-width:560px){.search{grid-template-columns:1fr}}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+input{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+.cb{position:relative}
+.cb ul{position:absolute;inset-inline:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);max-height:260px;overflow:auto;z-index:600;display:none}
+.cb.open ul{display:block}.cb li{padding:9px 10px;border-radius:8px;cursor:pointer}
+.cb li:hover,.cb li[aria-selected=true]{background:var(--blue);color:#fff}.cb .none{color:var(--muted);cursor:default}
+.swap{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;transition:transform .25s}.swap:hover{transform:rotate(180deg)}
+.go{height:48px;padding:0 24px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;cursor:pointer}.go:hover{filter:brightness(1.1)}
+#msg{margin-top:16px}
+.panel{background:var(--card);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh)}
+.panel.err{border-inline-start:4px solid #dc2626}.panel.okp{border-inline-start:4px solid var(--ok)}
+.skel{height:56px;border-radius:12px;background:linear-gradient(90deg,var(--line),var(--bg),var(--line));background-size:200%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200%}}
+.tag{display:inline-block;font-size:.8rem;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--muted)}.tag.ok{background:rgba(22,163,74,.14);color:var(--ok)}
+section{padding:56px 0}h2{font-size:2rem;margin-bottom:8px}.muted{color:var(--muted)}
+#map{height:520px;border-radius:20px;box-shadow:var(--sh);margin-top:20px;z-index:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--sh);text-align:start;border:0;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}.card h3{font-size:1.1rem}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:20px}
+.feat div{border-top:2px solid var(--blue);padding-top:14px}.feat h3{font-size:1.15rem}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted)}
+/* v2 discovery UI */
+select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--text)}
+nav .btn-i option{color:#101D35}
+.links a{padding:6px 2px;border-bottom:2px solid transparent}.links a:hover{border-color:var(--blue)}
+.hero h1{animation:rise .7s ease both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.search{grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;padding:24px}
+.pt{display:grid;gap:12px}.opts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:760px){.search{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.swap{justify-self:center;transform:rotate(90deg)}.swap:hover{transform:rotate(270deg)}}
+.cards.types{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.gov{min-height:96px;justify-content:space-between;border:2px solid transparent}
+.card.sel{border-color:var(--blue)}.card:hover{box-shadow:0 12px 28px rgba(74,106,133,.22)}
+.ic{color:var(--blue)}
+.tag.warn{background:rgba(217,119,6,.15);color:#b45309}[data-theme=dark] .tag.warn{color:#fbbf24}
+.xp{margin-top:20px}.xp:not(:empty){background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:24px;animation:rise .35s ease both}
+.xp h4{margin:20px 0 10px;font:600 1rem "Bricolage Grotesque","IBM Plex Sans Arabic"}
+.crumbs{color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px}.crumbs button{background:none;border:0;padding:0;color:var(--blue);cursor:pointer;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 16px;cursor:pointer;transition:.15s}.chip:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.row{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.row span{margin-inline-end:auto}
+.svc{display:flex;gap:14px;align-items:flex-start;padding:14px 0}.svc+.svc{border-top:1px solid var(--line)}.svc p{margin:6px 0}
+.notice{background:rgba(217,119,6,.12);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.go.alt{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+section{scroll-margin-top:80px}
+
+/* dusty blue & white */
+.hero{background:linear-gradient(160deg,var(--navy),#4F6B82)}[data-theme=dark] .hero{background:var(--navy)}
+.hero p{color:var(--soft);opacity:1;animation:rise .7s .15s ease both}
+.logo i{background:var(--mid);color:#1F2F3D}.links a:hover{border-color:var(--mid)}
+nav{transition:box-shadow .3s}nav.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.chip{background:var(--bg)}.chip:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.tag{background:var(--soft);color:#3a5063}[data-theme=dark] .tag{background:#263544;color:#cfdbe7}
+.tag.ok{background:rgba(47,122,85,.14);color:var(--ok)}
+[data-theme=dark] .go,[data-theme=dark] .chip:hover{color:#0f1a24}[data-theme=dark] .go.alt{color:var(--blue)}
+.feat div{border-color:var(--mid)}.card{border:1px solid var(--line)}.card.sel{border-color:var(--blue)}
+.go{transition:transform .15s,filter .2s}.go:active{transform:scale(.97)}
+.enter{animation:rise .5s ease both;animation-delay:calc(var(--i,0)*35ms)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.in{opacity:1;transform:none}
+.flow{animation:dash 1.1s linear infinite}@keyframes dash{to{stroke-dashoffset:-16}}
+.logo i{transition:transform .4s}.logo:hover i{transform:rotate(-12deg) scale(1.1)}
+[data-motion=off] *,[data-motion=off] *::before{animation:none!important;transition:none!important}
+
+.tl{margin:10px 0 8px;padding:0;padding-inline-start:22px;border-inline-start:2px solid var(--mid);list-style:none}
+.tl li{position:relative;padding:3px 0}.tl li::before{content:"";position:absolute;inset-inline-start:-29px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--mid)}
+.tl li.loc::before{background:var(--blue);border-color:var(--blue)}
+.mapbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.mapbar .go{height:40px;padding:0 16px}.mapbar .muted{margin-inline-end:auto;max-width:60ch}
+.route-hl{filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.station-marker{background:transparent;border:none}
+.station-dot{position:absolute;left:1px;top:7px;width:18px;height:18px;border-radius:50%;background:#4A6A85;border:3px solid #fff;box-shadow:0 2px 8px rgba(31,47,61,.35)}
+.station-label{position:absolute;left:24px;top:-2px;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis;padding:3px 8px;border:1px solid rgba(74,106,133,.25);border-radius:7px;background:rgba(255,255,255,.94);color:#1F2F3D;font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(31,47,61,.12);opacity:0;transition:opacity .15s}
+.station-marker.on-route .station-dot{background:#67a9ff}
+.station-marker.at-train .station-dot{background:#e0a526;transform:scale(1.2)}
+.station-marker:hover .station-label,.station-marker:focus .station-label,.station-marker.at-train .station-label{opacity:1}
+[data-theme=dark] .station-label{background:rgba(23,33,44,.96);color:#e8eff6;border-color:#263544}
+.sim-controls{display:grid;gap:8px;margin:10px 0 14px}
+.sim-controls>.go{height:42px;padding:0 14px;width:100%}
+.sim-status{font-size:.82rem;margin:0!important;min-height:1.4em}
+.sim-progress{height:6px;overflow:hidden;border-radius:99px;background:var(--line)}
+.sim-progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e0a526,#67a9ff);transition:width .12s linear}
+.trip-stop-list li.is-current .trip-stop{background:rgba(103,169,255,.14);border-radius:8px;color:var(--blue)}
+.trip-summary{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.92rem;font-weight:600}
+.trip-stops-details{margin-top:10px}
+.trip-stops-details summary{cursor:pointer;color:var(--blue);font-weight:600}
+.trip-status:empty{display:none}
+.train-marker{background:transparent;border:0}
+.train-marker span{display:grid;place-items:center;width:38px;height:38px;border:2px solid #fff;border-radius:50%;background:#e0a526;box-shadow:0 2px 12px rgba(31,47,61,.38);font-size:21px;animation:train-glow 1.6s ease-in-out infinite}
+@keyframes train-glow{50%{box-shadow:0 0 0 7px rgba(224,165,38,.22),0 2px 12px rgba(31,47,61,.38)}}
+[hidden]{display:none!important}
+.tl li small{display:block;margin-inline-start:6px;font-size:.78rem}
+.search{gap:14px}
+.opts{grid-template-columns:1.25fr .8fr auto}
+.map-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,.78fr);gap:18px;align-items:stretch;margin-top:18px}
+.map-layout #map{height:620px;min-height:420px;margin:0}
+.trip-planner{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--sh);min-width:0}
+.trip-planner h3{font-size:1.35rem;margin-bottom:8px}.trip-planner>p{margin:0 0 16px}
+.trip-planner select{margin-bottom:14px}.trip-actions{display:flex;flex-wrap:wrap;gap:8px}
+.trip-actions .go{height:42px;padding:0 14px;flex:1}
+.trip-stop-list{max-height:230px;overflow:auto;list-style:none;padding:0;margin:16px 0}
+.trip-stop-list li+li{border-top:1px solid var(--line)}
+.trip-stop{display:flex;width:100%;text-align:start;gap:10px;align-items:center;border:0;background:transparent;padding:9px 4px;cursor:pointer}
+.trip-stop:hover{color:var(--blue)}.trip-stop .stop-index{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:.75rem;font-weight:700}
+.trip-stop small{display:block;color:var(--muted);font-size:.75rem}
+.map-pin-actions{display:flex;gap:6px;margin-top:8px}.map-pin-actions button{border:1px solid var(--blue);background:var(--card);color:var(--blue);border-radius:8px;padding:5px 8px;cursor:pointer}
+#map{background:#dfe8f1}[data-theme=dark] #map{background:#1b2733}
+@media(max-width:900px){.map-layout{grid-template-columns:1fr}.map-layout #map{height:480px}.trip-planner{order:2}}
+@media print{nav,.hero,.search,#explore,#transport,.mapbar,#map,.trip-actions,footer{display:none!important}.wrap{max-width:none}.trip-planner{box-shadow:none;border:0}.trip-stop-list{max-height:none;overflow:visible}}
+</style><link rel="icon" type="image/png" href="assets/nwaslek-icon.png"><link rel="stylesheet" href="pro.css"></head><body>
+<nav><div class="wrap"><a class="logo" href="#top" aria-label="Nwaslek.tn home"><img src="assets/nwaslek-icon.png" alt=""><span>Nwaslek.tn<small data-t="brandTag"></small></span></a>
+<div class="links" id="links"><a href="#top"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span data-t="home"></span></a><a href="#explore"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 11h6M11 8v6"/></svg></span><span data-t="nExplore"></span></a><a href="#transport"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 10h14M8 21l2-3m6 3-2-3M8 14h.01M16 14h.01"/></svg></span><span data-t="nTransport"></span></a><a href="#routes"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/><path d="M12 9.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z"/></svg></span><span data-t="routes"></span></a><a href="#about"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span><span data-t="about"></span></a></div>
+<label class="language-control"><span class="language-globe" aria-hidden="true">◎</span><select id="lang" class="btn-i" aria-label="Language"><option value="en">🇬🇧 EN</option><option value="fr">🇫🇷 FR</option><option value="ar">🇹🇳 عربي</option></select></label>
+<button class="btn-i" id="motion" aria-label="Animations" title="Animations">✦</button><button class="btn-i" id="theme" aria-label="Dark mode">◐</button><button class="btn-i burger" id="burger" aria-label="Menu">☰</button></div></nav>
+<header class="hero" id="top"><div class="wrap"><div class="hero-copy"><span class="hero-kicker"><span class="live-dot"></span><span data-t="heroKicker"></span></span><h1 data-t="title"></h1><p class="hero-slogan" data-t="slogan"></p><p data-t="sub"></p><div class="hero-actions"><a class="hero-cta" href="#routes"><span aria-hidden="true">⌕</span><span data-t="heroCta"></span></a><a class="hero-link" href="#map-s"><span aria-hidden="true">⌖</span><span data-t="map"></span></a></div></div><div class="hero-brand"><span class="brand-orbit orbit-one"></span><span class="brand-orbit orbit-two"></span><img src="assets/nwaslek-brand.png" alt="Nwaslek.tn — نوصلك"><span class="brand-caption" data-t="heroCaption"></span></div><div class="hero-stats"><div><strong>24</strong><span data-t="statRegions"></span></div><div><strong>3</strong><span data-t="statLanguages"></span></div><div><strong>1</strong><span data-t="statLine"></span></div></div><div class="quick-routes"><span data-t="quickLabel"></span><button type="button" data-trip-preset="sousse-bab-jedid|mahdia" data-t="quickSousse"></button><button type="button" data-trip-preset="monastir|mahdia" data-t="quickMonastir"></button><button type="button" data-trip-preset="mahdia|sousse-bab-jedid" data-t="quickMahdia"></button></div></div></header>
+<main class="wrap">
+<form class="search" id="form" aria-label="Route search"><div id="routes" class="pt"><div><label id="dfLabel" for="fg" data-t="dGov"></label><select id="fg"></select></div><div id="fcWrap"><label for="fc" data-t="dCity"></label><select id="fc"></select></div></div>
+<button type="button" class="swap" id="swap">⇄</button>
+<div class="pt"><div><label id="dtLabel" for="tg" data-t="aGov"></label><select id="tg"></select></div><div id="tcWrap"><label for="tc" data-t="aCity"></label><select id="tc"></select></div></div>
+<div class="opts"><div><label for="ty" data-t="ty"></label><select id="ty"></select></div><div><label for="date" data-t="date"></label><input type="date" id="date"></div><button class="go" data-t="search"></button></div></form>
+<div id="msg" aria-live="polite"></div>
+<section id="explore"><h2 data-t="exT"></h2><p class="muted" data-t="exD"></p><div class="cards" id="govs"></div><div id="xp" class="xp" aria-live="polite"></div></section>
+<section id="transport"><h2 data-t="trT"></h2><p class="muted" data-t="trD"></p><div class="cards types" id="tt"></div><div id="tp" class="xp"></div></section>
+<section id="map-s"><h2 data-t="map"></h2><p class="muted" data-t="mapnote"></p><div class="mapbar"><span id="mapstat" class="muted" aria-live="polite"></span><button type="button" class="go alt" id="near" data-t="near"></button><button type="button" class="go alt" id="reload" data-t="reload"></button></div>
+<div class="map-layout"><div id="map" role="region" aria-label="Map"></div><aside class="trip-planner" aria-labelledby="tripTitle"><h3 id="tripTitle" data-t="tripTitle"></h3><p class="muted" data-t="tripHint"></p>
+<label for="tripFrom" data-t="fromStation"></label><select id="tripFrom"></select><label for="tripTo" data-t="toStation"></label><select id="tripTo"></select>
+<div class="trip-actions"><button type="button" class="go alt" id="tripSwap" data-t="swap"></button><button type="button" class="go" id="tripPlan" data-t="planTrip"></button></div>
+<p id="tripStatus" class="trip-status muted" aria-live="polite"></p><div id="tripResult" hidden><p id="tripSummary" class="trip-summary"></p>
+<div class="sim-controls"><button type="button" class="go" id="tripSimToggle"></button><p id="tripSimStatus" class="sim-status muted" aria-live="polite"></p><div id="tripSimProgressBar" class="sim-progress" role="progressbar" aria-label="Metro simulation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="tripSimProgress"></span></div><small class="muted" data-t="simNote"></small></div>
+<details class="trip-stops-details" id="tripStopsDetails"><summary id="tripStopsSummary"></summary><ol id="tripStopsList" class="trip-stop-list"></ol></details></div></aside></div></section>
+<section><div class="feat"><div><h3 data-t="f1"></h3><p class="muted" data-t="f1d"></p></div><div><h3 data-t="f2"></h3><p class="muted" data-t="f2d"></p></div><div><h3 data-t="f3"></h3><p class="muted" data-t="f3d"></p></div><div><h3 data-t="f4"></h3><p class="muted" data-t="f4d"></p></div></div></section>
+<section id="about"><h2 data-t="about_t"></h2><p class="muted" data-t="about_d" style="max-width:60ch"></p></section></main>
+<button id="backTop" class="back-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<footer><div class="wrap">Nwaslek.tn · Google Maps</div></footer>
+
+<script src="config.local.js"></script>
+<script src="app.js"></script></body></html>
